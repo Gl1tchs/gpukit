@@ -70,6 +70,13 @@ GPUKIT_API void select_device(DeviceHandle device);
 GPUKIT_API Res<> device_wait();
 GPUKIT_API Res<> attach_surface(void* connection_handle, void* window_handle);
 GPUKIT_API uint32_t get_max_msaa_samples();
+
+struct GPUMemoryStats {
+	uint64_t allocated_bytes = 0; // bytes allocated by gpukit in device-local heaps
+	uint64_t budget_bytes = 0; // OS-provided budget of the device-local heaps
+};
+
+GPUKIT_API GPUMemoryStats get_memory_stats();
 GPUKIT_API uint32_t get_max_bindless_instances();
 GPUKIT_API bool is_swapchain_supported();
 GPUKIT_API NativeContext get_native_context();

@@ -324,6 +324,12 @@ Res<Sampler> VulkanDevice::sampler_create(const SamplerCreateInfo& info) {
 		create_info.mipLodBias = 0.0f;
 	}
 
+	if (info.max_anisotropy > 1.0f && _physical_device_features.samplerAnisotropy) {
+		create_info.anisotropyEnable = VK_TRUE;
+		create_info.maxAnisotropy = std::min(
+				info.max_anisotropy, _physical_device_properties.limits.maxSamplerAnisotropy);
+	}
+
 	VkSampler vk_sampler = VK_NULL_HANDLE;
 	if (vkCreateSampler(_device, &create_info, nullptr, &vk_sampler) != VK_SUCCESS) {
 		return make_err<Sampler>(Error::SAMPLER_CREATION_FAILED);

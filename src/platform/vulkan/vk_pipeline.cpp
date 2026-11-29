@@ -131,6 +131,7 @@ static VkPipelineRasterizationStateCreateInfo _get_rasterization_state_info(
 			? VK_FRONT_FACE_CLOCKWISE
 			: VK_FRONT_FACE_COUNTER_CLOCKWISE;
 	rasterizer.depthBiasEnable = rasterization_state.depth_bias_enabled;
+	rasterizer.depthBiasConstantFactor = rasterization_state.depth_bias_constant_factor;
 	rasterizer.depthBiasClamp = rasterization_state.depth_bias_clamp;
 	rasterizer.depthBiasSlopeFactor = rasterization_state.depth_bias_slope_factor;
 	rasterizer.lineWidth = rasterization_state.line_width;

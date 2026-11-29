@@ -37,6 +37,7 @@ public:
 	Res<> attach_surface(void* connection_handle, void* window_handle);
 
 	uint32_t get_max_msaa_samples() const;
+	GPUMemoryStats get_memory_stats() const;
 
 	uint32_t get_max_bindless_instances() const;
 

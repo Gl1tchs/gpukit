@@ -55,6 +55,8 @@ void select_device(DeviceHandle device) { t_current = reinterpret_cast<VulkanDev
 Res<> device_wait() { return current().device_wait(); }
 Res<> attach_surface(void* c, void* w) { return current().attach_surface(c, w); }
 uint32_t get_max_msaa_samples() { return current().get_max_msaa_samples(); }
+
+GPUMemoryStats get_memory_stats() { return current().get_memory_stats(); }
 uint32_t get_max_bindless_instances() { return current().get_max_bindless_instances(); }
 bool is_swapchain_supported() { return current().is_swapchain_supported(); }
 NativeContext get_native_context() { return current().get_native_context(); }

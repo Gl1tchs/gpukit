@@ -486,6 +486,23 @@ Res<> VulkanDevice::device_wait() {
 	return {};
 }
 
+GPUMemoryStats VulkanDevice::get_memory_stats() const {
+	VkPhysicalDeviceMemoryProperties mem_props = {};
+	vkGetPhysicalDeviceMemoryProperties(_physical_device, &mem_props);
+
+	VmaBudget budgets[VK_MAX_MEMORY_HEAPS] = {};
+	vmaGetHeapBudgets(_allocator, budgets);
+
+	GPUMemoryStats stats;
+	for (uint32_t i = 0; i < mem_props.memoryHeapCount; i++) {
+		if (mem_props.memoryHeaps[i].flags & VK_MEMORY_HEAP_DEVICE_LOCAL_BIT) {
+			stats.allocated_bytes += budgets[i].statistics.allocationBytes;
+			stats.budget_bytes += budgets[i].budget;
+		}
+	}
+	return stats;
+}
+
 uint32_t VulkanDevice::get_max_msaa_samples() const {
 	const VkSampleCountFlags counts =
 			_physical_device_properties.limits.framebufferColorSampleCounts &

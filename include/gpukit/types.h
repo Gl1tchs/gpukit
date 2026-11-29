@@ -390,6 +390,7 @@ struct SamplerCreateInfo {
 	ImageWrappingMode wrap_v = ImageWrappingMode::CLAMP_TO_EDGE;
 	ImageWrappingMode wrap_w = ImageWrappingMode::CLAMP_TO_EDGE;
 	uint32_t mip_levels = 0;
+	float max_anisotropy = 1.0f; // > 1 enables anisotropic filtering (clamped to device limit)
 };
 
 // -----------------------------------------------------------------------------
